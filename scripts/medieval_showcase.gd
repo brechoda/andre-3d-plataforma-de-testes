@@ -6,6 +6,10 @@ const KNIGHT_SCENE := preload("res://assets/medieval_pack/animacoes/elite_swords
 const FLOOR_Y := 0.04
 
 var _root: Node3D
+var _knight_animation_player: AnimationPlayer
+var _knight_animation_timer := 0.0
+var _knight_animation_index := 0
+var _knight_animation_states := ["medieval_idle", "medieval_walk", "medieval_run", "medieval_defend", "command_attack_sword", "medieval_hit", "medieval_death"]
 
 func build(parent: Node3D) -> void:
 	if is_instance_valid(_root):
@@ -17,6 +21,18 @@ func build(parent: Node3D) -> void:
 	_build_character_row()
 	_build_armory_row()
 	_build_mount_display()
+
+func _process(delta: float) -> void:
+	if _knight_animation_player == null:
+		return
+	_knight_animation_timer += delta
+	if _knight_animation_timer < 3.2:
+		return
+	_knight_animation_timer = 0.0
+	_knight_animation_index = (_knight_animation_index + 1) % _knight_animation_states.size()
+	var next_state: String = _knight_animation_states[_knight_animation_index]
+	if _knight_animation_player.has_animation(next_state):
+		_knight_animation_player.play(next_state)
 
 func _build_header() -> void:
 	var title := Label3D.new()
@@ -59,10 +75,80 @@ func _build_character_row() -> void:
 	var knight_label := _make_label("Cavaleiro francês • animação de ataque", Vector3(-12.0, 3.25, -9.0))
 	_root.add_child(knight_label)
 	var player := _find_animation_player(knight)
-	if player != null and player.has_animation("command_attack_sword"):
-		player.get_animation("command_attack_sword").loop_mode = Animation.LOOP_LINEAR
-		player.play("command_attack_sword")
+	_knight_animation_player = player
+	var skeleton := knight.find_child("Skeleton3D", true, false) as Skeleton3D
+	if player != null and skeleton != null:
+		_install_fallback_animations(player, skeleton)
+		if player.has_animation("command_attack_sword"):
+			player.get_animation("command_attack_sword").loop_mode = Animation.LOOP_LINEAR
+			player.play("command_attack_sword")
 	_attach_knight_loadout(knight)
+
+func _install_fallback_animations(player: AnimationPlayer, skeleton: Skeleton3D) -> void:
+	var library := player.get_animation_library("")
+	if library == null:
+		library = AnimationLibrary.new()
+		player.add_animation_library("", library)
+	var specs := {
+		"medieval_idle": {"duration": 2.4, "pose": "idle", "loop": Animation.LOOP_LINEAR},
+		"medieval_walk": {"duration": 0.8, "pose": "walk", "loop": Animation.LOOP_LINEAR},
+		"medieval_run": {"duration": 0.55, "pose": "run", "loop": Animation.LOOP_LINEAR},
+		"medieval_defend": {"duration": 1.0, "pose": "defend", "loop": Animation.LOOP_LINEAR},
+		"medieval_hit": {"duration": 0.5, "pose": "hit", "loop": Animation.LOOP_NONE},
+		"medieval_death": {"duration": 1.4, "pose": "death", "loop": Animation.LOOP_NONE},
+	}
+	for animation_name: String in specs:
+		if library.has_animation(animation_name):
+			continue
+		var spec: Dictionary = specs[animation_name]
+		var animation := _make_pose_animation(skeleton, float(spec["duration"]), String(spec["pose"]))
+		animation.loop_mode = int(spec["loop"])
+		library.add_animation(animation_name, animation)
+
+func _make_pose_animation(skeleton: Skeleton3D, duration: float, pose: String) -> Animation:
+	var animation := Animation.new()
+	animation.length = duration
+	var tracks := {
+		1: _pose_quaternions(pose, "right_leg"), 3: _pose_quaternions(pose, "left_leg"),
+		8: _pose_quaternions(pose, "right_arm"), 12: _pose_quaternions(pose, "left_arm"),
+		5: _pose_quaternions(pose, "spine"), 15: _pose_quaternions(pose, "head"),
+	}
+	for bone_index: int in tracks:
+		var track := animation.add_track(Animation.TYPE_ROTATION_3D)
+		var bone_name := skeleton.get_bone_name(bone_index)
+		animation.track_set_path(track, NodePath("elite_swordsman_fra/Skeleton3D:%s" % bone_name))
+		var keys: Array = tracks[bone_index]
+		for key in keys:
+			animation.track_insert_key(track, float(key[0]) * duration, key[1])
+	return animation
+
+func _pose_quaternions(pose: String, part: String) -> Array:
+	var identity := Quaternion.IDENTITY
+	var phase := identity
+	var end := identity
+	match pose:
+		"walk":
+			if part == "right_leg" or part == "right_arm": phase = Quaternion(Vector3.RIGHT, -0.42)
+			if part == "left_leg" or part == "left_arm": phase = Quaternion(Vector3.RIGHT, 0.42)
+			end = phase.inverse()
+		"run":
+			if part == "right_leg" or part == "right_arm": phase = Quaternion(Vector3.RIGHT, -0.72)
+			if part == "left_leg" or part == "left_arm": phase = Quaternion(Vector3.RIGHT, 0.72)
+			end = phase.inverse()
+		"defend":
+			if part == "right_arm": phase = Quaternion(Vector3.FORWARD, -0.55) * Quaternion(Vector3.RIGHT, -0.8)
+			if part == "left_arm": phase = Quaternion(Vector3.FORWARD, 0.55) * Quaternion(Vector3.RIGHT, -0.8)
+			end = phase
+		"hit":
+			if part == "spine": phase = Quaternion(Vector3.RIGHT, -0.35)
+			if part == "head": phase = Quaternion(Vector3.RIGHT, 0.2)
+			end = identity
+		"death":
+			if part == "spine": phase = Quaternion(Vector3.RIGHT, -1.35)
+			if part == "head": phase = Quaternion(Vector3.RIGHT, -0.45)
+			if part == "right_leg" or part == "left_leg": phase = Quaternion(Vector3.RIGHT, 0.35)
+			end = phase
+	return [[0.0, identity], [0.5, phase], [1.0, end]]
 
 func _attach_knight_loadout(knight: Node3D) -> void:
 	var skeleton := knight.find_child("Skeleton3D", true, false) as Skeleton3D
