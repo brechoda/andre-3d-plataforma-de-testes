@@ -1,0 +1,36 @@
+{
+  "origem": "apps.7z / Unity bundles",
+  "classes": {
+    "espada": "sword_europ_0_0.6_.obj",
+    "arco": "bow_europ_original.obj",
+    "flecha": "arrow_original.obj",
+    "lanca": "spear_north_0_1.2_30_.obj",
+    "escudo": "shield001.obj",
+    "montaria": "horse_original.obj",
+    "sem_equipamento": "female_tunic_original.obj"
+  },
+  "mapa": {
+    "vila": "terrain_village_0_save_0_x2_y2.obj",
+    "castelo_terreno": "terrain_castle_0_x5_y3.obj",
+    "castelo_portao": "EurCastle_GateTower_LOD0.obj",
+    "castelo_muralha": "EurCastle_Wall_01_LOD0.obj",
+    "castelo_torre": "EurCastle_Tower_Circular_01_LOD0.obj",
+    "castelo_edificio": "EurCastle_Build_0_LOD0.obj"
+  },
+  "personagem_feminina": {
+    "nome_no_jogo": "Mara",
+    "funcao": "Guerreira sem equipamento",
+    "mesh": "female_tunic_original.obj",
+    "textura": "vc_AngloSaxonWomanTunic1_c.png"
+  },
+  "animacoes_unity_catalogadas": [
+    "command_attack_sword",
+    "attacks_thrust_onehanded",
+    "attacks_single_lefttoright",
+    "attacks_single_overswing",
+    "attacks_single_righttoleft",
+    "command_attack_bow",
+    "bow_shot",
+    "knight_idle"
+  ]
+}

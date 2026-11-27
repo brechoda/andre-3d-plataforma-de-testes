@@ -4,6 +4,7 @@ extends Node3D
 const ANDRE_PACKED := preload("res://assets/models/andre_armed_biked.glb")
 const CLOWN_PACKED := preload("res://assets/models/clown/scary_clown_rigged.glb")
 const JOYSTICK_SCRIPT := preload("res://scripts/virtual_joystick.gd")
+const MEDIEVAL_SHOWCASE_SCRIPT := preload("res://scripts/medieval_showcase.gd")
 const ARENA := 18.0
 const WALK_SPEED := 3.2
 const SPRINT_SPEED := 6.0
@@ -68,11 +69,16 @@ var _clown_position := Vector3(0.0, 0.0, -15.0)
 var _player_yaw := PI
 var _clown_yaw := 0.0
 var _last_player_animation := ""
+var _medieval_showcase: Node3D
 
 func _ready() -> void:
 	process_priority = 50
 	_build_world()
 	_build_arena()
+	_medieval_showcase = MEDIEVAL_SHOWCASE_SCRIPT.new()
+	_medieval_showcase.name = "MedievalShowcase"
+	add_child(_medieval_showcase)
+	_medieval_showcase.build(self)
 	_spawn_characters()
 	_build_hud()
 	_update_camera(1.0)

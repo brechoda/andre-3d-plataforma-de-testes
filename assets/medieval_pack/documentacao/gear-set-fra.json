@@ -1,0 +1,41 @@
+{
+  "name": "Conjunto francês 01",
+  "character": "elite_swordsman_fra",
+  "items": [
+    {
+      "id": "new_helmet_29",
+      "slot": "head",
+      "mesh": "/home/ubuntu/medievalworld/public/assets/imported/gear_helmet_new_29.obj",
+      "mesh_name": "default",
+      "source": "datapack.unity3d"
+    },
+    {
+      "id": "newboots_1_l",
+      "slot": "feet",
+      "mesh": "/home/ubuntu/medievalworld/public/assets/imported/gear_boot_left_new_1.obj",
+      "mesh_name": "boot_l",
+      "source": "datapack.unity3d"
+    },
+    {
+      "id": "newboots_1_r",
+      "slot": "feet",
+      "mesh": "/home/ubuntu/medievalworld/public/assets/imported/gear_boot_right_new_1.obj",
+      "mesh_name": "boot_r",
+      "source": "datapack.unity3d"
+    },
+    {
+      "id": "shield002",
+      "slot": "offhand",
+      "mesh": "/home/ubuntu/medievalworld/public/assets/imported/gear_shield002.obj",
+      "mesh_name": "shield002",
+      "source": "datapack.unity3d"
+    },
+    {
+      "id": "fra_base_armor_set",
+      "slot": "body",
+      "model": "/assets/imported/elite_swordsman_fra_command_attack_sword.glb",
+      "source": "elite_swordsman_fra original skinned mesh",
+      "note": "body armor is part of the original skinned character mesh, not an independent renderer"
+    }
+  ]
+}

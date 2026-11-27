@@ -1,0 +1,34 @@
+{
+  "origem": "assets originais enviados em apps.7z",
+  "gerado_localmente": true,
+  "modelos_novos": false,
+  "texturas_novas": false,
+  "animacoes_embutidas": [
+    {
+      "arquivo": "animacoes/elite_swordsman_fra_command_attack_sword.glb",
+      "personagem": "elite_swordsman_fra",
+      "clip": "command_attack_sword",
+      "tipo": "GLB skinned"
+    }
+  ],
+  "animacoes_catalogadas_sem_arquivo_separado": [
+    "attacks_thrust_onehanded",
+    "attacks_single_lefttoright",
+    "attacks_single_overswing",
+    "attacks_single_righttoleft",
+    "command_attack_bow",
+    "bow_shot",
+    "knight_idle"
+  ],
+  "categorias": {
+    "personagens": "personagens/",
+    "skins": "skins/",
+    "animacoes": "animacoes/",
+    "armas": "armas/",
+    "equipamentos": "equipamentos/",
+    "montarias": "montarias/"
+  },
+  "fonte_completa_de_animacoes": "animacoes/unity-original/datapack.unity3d",
+  "clips_catalogados_total": 62,
+  "exportacoes_glb": "animacoes/exportadas/"
+}

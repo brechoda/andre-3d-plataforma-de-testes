@@ -1,0 +1,324 @@
+{
+  "textures": {
+    "Steel&Flesh_Atlas_01_Normal": "Steel_Flesh_Atlas_01_Normal.png",
+    "elite_swordsman_eng-mat-_MainTex-atlas0": "elite_swordsman_eng-mat-_MainTex-atlas0.png",
+    "elite_swordsman_fra-mat-_MainTex-atlas1": "elite_swordsman_fra-mat-_MainTex-atlas1.png",
+    "elite_archer_rus-mat-_MainTex-atlas0": "elite_archer_rus-mat-_MainTex-atlas0.png"
+  },
+  "meshes": {
+    "shield002": "shield002.obj",
+    "shield001": "shield001.obj"
+  },
+  "clips": [
+    {
+      "name": "A_Oil_Pot_A_Idle",
+      "file": "datapack.unity3d",
+      "path_id": 305
+    },
+    {
+      "name": "A_Oil_Pot_A_Attack",
+      "file": "datapack.unity3d",
+      "path_id": 306
+    },
+    {
+      "name": "Idle",
+      "file": "datapack.unity3d",
+      "path_id": 24
+    },
+    {
+      "name": "Idle_2",
+      "file": "datapack.unity3d",
+      "path_id": 82
+    },
+    {
+      "name": "Idle_1",
+      "file": "datapack.unity3d",
+      "path_id": 83
+    },
+    {
+      "name": "anim_coins_Idle",
+      "file": "datapack.unity3d",
+      "path_id": 8725
+    },
+    {
+      "name": "mb_bow_shot2",
+      "file": "datapack.unity3d",
+      "path_id": 8731
+    },
+    {
+      "name": "mb_crossbow_idle",
+      "file": "datapack.unity3d",
+      "path_id": 8746
+    },
+    {
+      "name": "Idle_2",
+      "file": "datapack.unity3d",
+      "path_id": 8749
+    },
+    {
+      "name": "Idle",
+      "file": "datapack.unity3d",
+      "path_id": 8771
+    },
+    {
+      "name": "mb_bow_idle",
+      "file": "datapack.unity3d",
+      "path_id": 8788
+    },
+    {
+      "name": "mb_bow_shot1",
+      "file": "datapack.unity3d",
+      "path_id": 8789
+    },
+    {
+      "name": "Idle",
+      "file": "datapack.unity3d",
+      "path_id": 8792
+    },
+    {
+      "name": "mb_bow_shot",
+      "file": "datapack.unity3d",
+      "path_id": 8793
+    },
+    {
+      "name": "idle",
+      "file": "datapack.unity3d",
+      "path_id": 8802
+    },
+    {
+      "name": "Idle_1",
+      "file": "datapack.unity3d",
+      "path_id": 8814
+    },
+    {
+      "name": "idle",
+      "file": "datapack.unity3d",
+      "path_id": 8815
+    },
+    {
+      "name": "mb_crossbow_shot",
+      "file": "datapack.unity3d",
+      "path_id": 8816
+    },
+    {
+      "name": "Idle",
+      "file": "datapack.unity3d",
+      "path_id": 8819
+    },
+    {
+      "name": "select_big_sword",
+      "file": "datapack.unity3d",
+      "path_id": 8826
+    },
+    {
+      "name": "walk_sword_back_left",
+      "file": "datapack.unity3d",
+      "path_id": 8827
+    },
+    {
+      "name": "command_attack_bow",
+      "file": "datapack.unity3d",
+      "path_id": 8828
+    },
+    {
+      "name": "run_sword_left",
+      "file": "datapack.unity3d",
+      "path_id": 8832
+    },
+    {
+      "name": "idle_axe",
+      "file": "datapack.unity3d",
+      "path_id": 8835
+    },
+    {
+      "name": "walk_sword_back_right",
+      "file": "datapack.unity3d",
+      "path_id": 8841
+    },
+    {
+      "name": "run_sword_forward_left",
+      "file": "datapack.unity3d",
+      "path_id": 8843
+    },
+    {
+      "name": "defence_sword_up",
+      "file": "datapack.unity3d",
+      "path_id": 8844
+    },
+    {
+      "name": "walk_sword_back",
+      "file": "datapack.unity3d",
+      "path_id": 8847
+    },
+    {
+      "name": "defence_sword_right",
+      "file": "datapack.unity3d",
+      "path_id": 8848
+    },
+    {
+      "name": "big_sword_rightleft",
+      "file": "datapack.unity3d",
+      "path_id": 8849
+    },
+    {
+      "name": "run_sword_forward",
+      "file": "datapack.unity3d",
+      "path_id": 8854
+    },
+    {
+      "name": "run_sword_back",
+      "file": "datapack.unity3d",
+      "path_id": 8858
+    },
+    {
+      "name": "idle",
+      "file": "datapack.unity3d",
+      "path_id": 8860
+    },
+    {
+      "name": "attacks_thrust_onehanded",
+      "file": "datapack.unity3d",
+      "path_id": 8862
+    },
+    {
+      "name": "command_attack_sword",
+      "file": "datapack.unity3d",
+      "path_id": 8863
+    },
+    {
+      "name": "bow_idle",
+      "file": "datapack.unity3d",
+      "path_id": 8866
+    },
+    {
+      "name": "walk_sword_forward",
+      "file": "datapack.unity3d",
+      "path_id": 8869
+    },
+    {
+      "name": "select_sword",
+      "file": "datapack.unity3d",
+      "path_id": 8871
+    },
+    {
+      "name": "walk_sword_forward_right",
+      "file": "datapack.unity3d",
+      "path_id": 8873
+    },
+    {
+      "name": "big_sword_leftright",
+      "file": "datapack.unity3d",
+      "path_id": 8875
+    },
+    {
+      "name": "idle",
+      "file": "datapack.unity3d",
+      "path_id": 8879
+    },
+    {
+      "name": "defence_sword_front",
+      "file": "datapack.unity3d",
+      "path_id": 8887
+    },
+    {
+      "name": "idle_table_right",
+      "file": "datapack.unity3d",
+      "path_id": 8888
+    },
+    {
+      "name": "bow_shot",
+      "file": "datapack.unity3d",
+      "path_id": 8889
+    },
+    {
+      "name": "walk_sword_left",
+      "file": "datapack.unity3d",
+      "path_id": 8892
+    },
+    {
+      "name": "run_sword_forward_right",
+      "file": "datapack.unity3d",
+      "path_id": 8895
+    },
+    {
+      "name": "walk_sword_right",
+      "file": "datapack.unity3d",
+      "path_id": 8898
+    },
+    {
+      "name": "run_sword_back_left",
+      "file": "datapack.unity3d",
+      "path_id": 8900
+    },
+    {
+      "name": "idle",
+      "file": "datapack.unity3d",
+      "path_id": 8904
+    },
+    {
+      "name": "knight_idle",
+      "file": "datapack.unity3d",
+      "path_id": 8905
+    },
+    {
+      "name": "attacks_single_lefttoright",
+      "file": "datapack.unity3d",
+      "path_id": 8916
+    },
+    {
+      "name": "attacks_single_overswing",
+      "file": "datapack.unity3d",
+      "path_id": 8918
+    },
+    {
+      "name": "run_sword_right",
+      "file": "datapack.unity3d",
+      "path_id": 8920
+    },
+    {
+      "name": "attacks_single_righttoleft",
+      "file": "datapack.unity3d",
+      "path_id": 8921
+    },
+    {
+      "name": "run_sword_back_right",
+      "file": "datapack.unity3d",
+      "path_id": 8922
+    },
+    {
+      "name": "idle_sword",
+      "file": "datapack.unity3d",
+      "path_id": 8931
+    },
+    {
+      "name": "idle_table_left",
+      "file": "datapack.unity3d",
+      "path_id": 8932
+    },
+    {
+      "name": "idle",
+      "file": "datapack.unity3d",
+      "path_id": 8934
+    },
+    {
+      "name": "big_sword_up",
+      "file": "datapack.unity3d",
+      "path_id": 8936
+    },
+    {
+      "name": "bad_idle",
+      "file": "datapack.unity3d",
+      "path_id": 8937
+    },
+    {
+      "name": "walk_sword_forward_left",
+      "file": "datapack.unity3d",
+      "path_id": 8938
+    },
+    {
+      "name": "defence_sword_left",
+      "file": "datapack.unity3d",
+      "path_id": 8947
+    }
+  ]
+}

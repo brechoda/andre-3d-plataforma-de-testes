@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://djrn2if8epg0t"
+path="res://.godot/imported/horse_original.obj-7b45b51fe071bbf4f88a0d48d70b2066.mesh"
+
+[deps]
+
+files=["res://.godot/imported/horse_original.obj-7b45b51fe071bbf4f88a0d48d70b2066.mesh"]
+
+source_file="res://assets/medieval_pack/montarias/horse_original.obj"
+dest_files=["res://.godot/imported/horse_original.obj-7b45b51fe071bbf4f88a0d48d70b2066.mesh", "res://.godot/imported/horse_original.obj-7b45b51fe071bbf4f88a0d48d70b2066.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
