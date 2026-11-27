@@ -1,0 +1,14 @@
+[
+  "Models/GLB format/Textures/colormap.png",
+  "Models/GLB format/wall.glb",
+  "Models/GLB format/wall-corner.glb",
+  "Models/GLB format/wall-corner-half-tower.glb",
+  "Models/GLB format/wall-doorway.glb",
+  "Models/GLB format/wall-pillar.glb",
+  "Models/GLB format/gate.glb",
+  "Models/GLB format/bridge-draw.glb",
+  "Models/GLB format/tower-square-base.glb",
+  "Models/GLB format/tower-square-mid-open.glb",
+  "Models/GLB format/tower-square-top-roof.glb",
+  "Models/GLB format/tower-square-top.glb"
+]
