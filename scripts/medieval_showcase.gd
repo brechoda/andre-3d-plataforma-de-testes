@@ -62,6 +62,44 @@ func _build_character_row() -> void:
 	if player != null and player.has_animation("command_attack_sword"):
 		player.get_animation("command_attack_sword").loop_mode = Animation.LOOP_LINEAR
 		player.play("command_attack_sword")
+	_attach_knight_loadout(knight)
+
+func _attach_knight_loadout(knight: Node3D) -> void:
+	var skeleton := knight.find_child("Skeleton3D", true, false) as Skeleton3D
+	if skeleton == null:
+		return
+	# O GLB usa exatamente estes nomes de osso. A espada e o escudo acompanham
+	# a animação de ataque em vez de ficarem soltos na cena.
+	_attach_mesh_to_bone(skeleton, "hand.R", "armas/sword_europ_0_0.6_.obj", "EspadaEquipavel", Transform3D(Basis().scaled(Vector3.ONE * 0.72), Vector3(0.02, 0.02, 0.02)))
+	_attach_mesh_to_bone(skeleton, "hand.L", "armas/shield001.obj", "EscudoEquipavel", Transform3D(Basis().scaled(Vector3.ONE * 0.82), Vector3(-0.02, 0.01, 0.02)))
+	# O arco e a lança ficam presos ao corpo como equipamento transportado;
+	# assim todos os itens têm uma integração real, sem forçar quatro armas na mão.
+	_attach_mesh_to_bone(skeleton, "spine", "armas/bow_europ_original.obj", "ArcoNasCostas", Transform3D(Basis().scaled(Vector3.ONE * 0.7), Vector3(-0.28, 0.08, 0.12)))
+	_attach_mesh_to_bone(skeleton, "spine", "armas/spear_north_0_1.2_30_.obj", "LancaNasCostas", Transform3D(Basis().scaled(Vector3.ONE * 0.55), Vector3(0.3, 0.04, 0.08)))
+	_attach_mesh_to_bone(skeleton, "head", "equipamentos/gear_helmet_new_29.obj", "CapaceteEquipavel", Transform3D(Basis().scaled(Vector3.ONE * 0.82), Vector3(0.0, 0.03, 0.0)))
+
+func _attach_mesh_to_bone(skeleton: Skeleton3D, bone_name: String, relative_path: String, node_name: String, transform: Transform3D) -> void:
+	if skeleton.find_bone(bone_name) < 0:
+		return
+	var mesh_resource := load("res://assets/medieval_pack/" + relative_path) as Mesh
+	if mesh_resource == null:
+		return
+	var attachment := BoneAttachment3D.new()
+	attachment.name = node_name
+	attachment.bone_name = bone_name
+	attachment.override_pose = true
+	attachment.transform = transform
+	skeleton.add_child(attachment)
+	var item := MeshInstance3D.new()
+	item.name = node_name + "Mesh"
+	item.mesh = mesh_resource
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("#b8a477") if relative_path.contains("bow") else Color.WHITE
+	material.metallic = 0.3
+	material.roughness = 0.5
+	item.material_override = material
+	item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	attachment.add_child(item)
 
 func _build_armory_row() -> void:
 	var entries := [
